@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Me-O Supercar Dashboard</title>
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .sidebar {
+      height: 100vh;
+      background-color: #212529;
+      color: white;
+    }
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      padding: 10px 20px;
+    }
+    .sidebar a:hover {
+      background-color: #343a40;
+    }
+    .dashboard-content {
+      margin-left: 250px;
+      padding: 20px;
+    }
+    .table img {
+      width: 100px;
+      border-radius: 8px;
+    }
+    .card img {
+      height: 200px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <div class="d-flex">
+    <!-- Sidebar -->
+    <div class="sidebar p-3 position-fixed" style="width: 250px;">
+      <h2 class="text-center">Me-O</h2>
+      <a href="#">Dashboard</a>
+      <a href="#">Cars</a>
+      <a href="#">Orders</a>
+      <a href="#">Users</a>
+      <a href="#">Settings</a>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard-content w-100">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Supercars for Sale</h2>
+        <button class="btn btn-primary" onclick="toggleView()">Toggle View</button>
+      </div>
+
+      <!-- Table View -->
+      <div id="tableView">
+        <table class="table table-striped table-bordered align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Image</th>
+              <th>Model</th>
+              <th>Price</th>
+              <th>Year</th>
+              <th>Top Speed</th>
+            </tr>
+          </thead>
+          <tbody id="carTableBody">
+            <!-- JavaScript will populate -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Card View -->
+      <div id="cardView" class="row" style="display: none;">
+        <!-- JavaScript will populate -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const supercars = [
+      {
+        model: "Lamborghini Aventador",
+        price: "$393,695",
+        year: 2022,
+        speed: "217 mph",
+        image: "https://cdn.pixabay.com/photo/2017/01/06/19/15/lamborghini-1955518_960_720.jpg"
+      },
+      {
+        model: "Ferrari SF90 Stradale",
+        price: "$625,000",
+        year: 2023,
+        speed: "211 mph",
+        image: "https://cdn.pixabay.com/photo/2020/05/08/14/56/ferrari-5146275_960_720.jpg"
+      },
+      {
+        model: "McLaren 720S",
+        price: "$299,000",
+        year: 2021,
+        speed: "212 mph",
+        image: "https://cdn.pixabay.com/photo/2020/07/17/15/24/mclaren-5413525_960_720.jpg"
+      },
+      {
+        model: "Bugatti Chiron",
+        price: "$3,300,000",
+        year: 2022,
+        speed: "261 mph",
+        image: "https://cdn.pixabay.com/photo/2016/06/18/17/42/bugatti-1466153_960_720.jpg"
+      }
+    ];
+
+    function populateTable() {
+      const tableBody = document.getElementById("carTableBody");
+      tableBody.innerHTML = "";
+      supercars.forEach(car => {
+        tableBody.innerHTML += `
+          <tr>
+            <td><img src="${car.image}" alt="${car.model}" /></td>
+            <td>${car.model}</td>
+            <td>${car.price}</td>
+            <td>${car.year}</td>
+            <td>${car.speed}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function populateCards() {
+      const cardView = document.getElementById("cardView");
+      cardView.innerHTML = "";
+      supercars.forEach(car => {
+        cardView.innerHTML += `
+          <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card">
+              <img src="${car.image}" class="card-img-top" alt="${car.model}">
+              <div class="card-body">
+                <h5 class="card-title">${car.model}</h5>
+                <p class="card-text"><strong>Price:</strong> ${car.price}</p>
+                <p class="card-text"><strong>Year:</strong> ${car.year}</p>
+                <p class="card-text"><strong>Top Speed:</strong> ${car.speed}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function toggleView() {
+      const table = document.getElementById("tableView");
+      const cards = document.getElementById("cardView");
+      if (table.style.display === "none") {
+        table.style.display = "block";
+        cards.style.display = "none";
+      } else {
+        table.style.display = "none";
+        cards.style.display = "flex";
+      }
+    }
+
+    // Initialize on load
+    window.onload = function () {
+      populateTable();
+      populateCards();
+    };
+  </script>
+</body>
+</html>
